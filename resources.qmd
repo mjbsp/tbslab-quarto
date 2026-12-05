@@ -33,7 +33,7 @@ studies <- studies |>
 
 I've been collecting and identifying publicly available panel studies that measure attitudes. Attitudes for this purpose are broadly defined as any subjective evaluative preferences. This includes political, social, or moral attitudes, but also attitudes about health and the self, among other topics. The studies are all panel studies (measuring the same people 3+ times) and use high quality samples. Many studies will require a registration of some sort. I have not used all of these data sources, but hope that this list can help people find good data for their projects.
 
-Hover over a country on the map to see panel studies available fro that country. Use the table below to search and sort. 
+Hover over a country on the map to see panel studies available for that country. Use the table below to search and sort. Funding agencies, fund high quality panel studies rooted in local collaboration from the grayed-out countries, so that we can fill this map.
 
 **Please share any relevant panel studies and I can add them to the list.**
 
