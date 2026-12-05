@@ -13,7 +13,7 @@ Psychological science, and social psychology in particular, has faced a number o
 
 The lab has contributed to these efforts in several ways. For example, we have published replications (e.g., Brandt, 2020) and developed guidelines for conducting high quality replications (Brandt et al., 2014). We have also contributed to (e.g., Klein et al., 2018) and lead (Brandt et al., 2020) a variety of large-scale projects that leverage data collection from around the world. A key part of a rigorous science is training the next generation of scientists to do rigorous work. Our contributions to CREP (e.g., Wagge et al., 2023) is one way to do that.
 
-See the [Resources page](resources.qmd) for a running list of panel studies to investigate attitude change.
+See the [Resources page](resources.html) for a running list of panel studies to investigate attitude change.
 
 ## Related publications {.lab-section}
 
