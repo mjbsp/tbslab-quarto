@@ -1,0 +1,163 @@
+---
+title: "Panel Studies with Attitude Measures"
+toc: false
+---
+
+```{r}
+#| label: setup
+#| echo: false
+#| warning: false
+#| message: false
+library(readr)
+library(dplyr)
+
+# --- Load the data (edit data/panel_studies.csv to update this page) ---
+studies <- read_csv("data/panel_studies.csv", show_col_types = FALSE,
+                    locale = locale(encoding = "UTF-8"))
+
+# Optional: normalize odd CSV spellings to a standard form. The join below
+# already tries several of the map's own name fields, so you usually DON'T
+# need to add anything here -- only add a row if a country stays grey on the
+# map (the render log will name any that didn't match).
+country_fix <- c(
+  "USA" = "United States",
+  "U.S."= "United States",
+  "UK"  = "United Kingdom"
+)
+studies <- studies |>
+  mutate(country_map = ifelse(country %in% names(country_fix),
+                              unname(country_fix[country]), country))
+```
+
+*This is a work in progress*
+
+I've been collecting and identifying publicly available panel studies that measure attitudes. Attitudes for this purpose are broadly defined as any subjective evaluative preferences. This includes political, social, or moral attitudes, but also attitudes about health and the self, among other topics. The studies are all panel studies (measuring the same people 3+ times) and use high quality samples. Many studies will require a registration of some sort. I have not used all of these data sources, but hope that this list can help people find good data for their projects.
+
+Hover over a country on the map to see panel studies available fro that country. Use the table below to search and sort. 
+
+**Please share any relevant panel studies and I can add them to the list.**
+
+```{r}
+#| label: map
+#| echo: false
+#| warning: false
+#| message: false
+#| column: page
+#| out-width: 100%
+library(leaflet)
+library(sf)
+library(rnaturalearth)
+
+world <- ne_countries(scale = "medium", returnclass = "sf")
+
+# One label row per country, listing all its studies
+by_country <- studies |>
+  group_by(country_map) |>
+  summarise(
+    n = n(),
+    label = paste0(
+      "<strong>", first(country), "</strong><br>",
+      paste0("&bull; ", name, collapse = "<br>")
+    ),
+    .groups = "drop"
+  )
+
+# Match each study-country to a map polygon by trying several of the map's
+# name fields (name_long, admin, name, sovereignt, brk_name, geounit). This
+# makes the join forgiving of common spelling differences.
+name_fields <- intersect(
+  c("name_long", "admin", "name", "sovereignt", "brk_name", "geounit"),
+  names(world))
+
+row_for <- function(cn) {
+  for (f in name_fields) {
+    hit <- which(world[[f]] == cn)
+    if (length(hit) > 0) return(hit[1])
+  }
+  NA_integer_
+}
+
+world$n <- NA_integer_
+world$label <- NA_character_
+matched <- logical(nrow(by_country))
+for (i in seq_len(nrow(by_country))) {
+  idx <- row_for(by_country$country_map[i])
+  if (!is.na(idx)) {
+    world$n[idx]     <- by_country$n[i]
+    world$label[idx] <- by_country$label[i]
+    matched[i] <- TRUE
+  }
+}
+
+# Warn (visibly, in the render log) about any country that didn't match.
+if (any(!matched))
+  warning("Countries not matched to the map (add a country_fix entry): ",
+          paste(by_country$country_map[!matched], collapse = ", "))
+
+pink <- "#ff6699"
+# Countries with studies -> pink; all other land -> a muted grey so the
+# world's shape is still visible against the dark (tile-free) background.
+world$fill <- ifelse(is.na(world$n), "#3a3a3a", pink)
+
+leaflet(world,
+        options = leafletOptions(minZoom = 1, worldCopyJump = TRUE,
+                                 attributionControl = FALSE)) |>
+  # No basemap tiles (they now require an API key). The country polygons are
+  # the map; we just give the background a dark color via the page CSS below.
+  setView(lng = 10, lat = 25, zoom = 2) |>
+  addPolygons(
+    fillColor = ~fill,
+    fillOpacity = ~ifelse(is.na(n), 0.55, 0.85),
+    color = "#0b0b0b", weight = 0.4,
+    highlightOptions = highlightOptions(
+      weight = 1.5, color = "#fff", fillOpacity = 0.9, bringToFront = TRUE),
+    label = ~lapply(ifelse(is.na(label), "", label), htmltools::HTML),
+    labelOptions = labelOptions(
+      style = list("background" = "#000", "color" = "#fff",
+                   "border-color" = pink, "font-size" = "13px"))
+  )
+```
+
+```{r}
+#| label: table
+#| echo: false
+#| warning: false
+#| message: false
+library(reactable)
+library(htmltools)
+
+# Build the display table: linked name + every other column except the
+# internal helper. New columns added to the CSV appear here automatically.
+tbl <- studies |> select(-country_map)
+
+reactable(
+  tbl,
+  searchable = TRUE,
+  sortable = TRUE,
+  defaultPageSize = 15,
+  highlight = TRUE,
+  defaultColDef = colDef(headerStyle = list(color = "#ff6699")),
+  columns = list(
+    name = colDef(
+      name = "Study",
+      cell = function(value, index) {
+        url <- tbl$link[index]
+        if (!is.na(url) && nzchar(url))
+          tags$a(href = url, target = "_blank", rel = "noopener", value)
+        else value
+      },
+      minWidth = 220
+    ),
+    link = colDef(show = FALSE),
+    country = colDef(name = "Country"),
+    years = colDef(name = "Years")
+  ),
+  theme = reactableTheme(
+    color = "#eee", backgroundColor = "transparent",
+    borderColor = "#333", stripedColor = "#111", highlightColor = "#1a1a1a",
+    inputStyle = list(backgroundColor = "#111", color = "#fff",
+                      borderColor = "#333"),
+    searchInputStyle = list(backgroundColor = "#111", color = "#fff")
+  )
+)
+```
