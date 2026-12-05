@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The Lab – The Belief Systems Laboratory</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1489faecc9590ce3dc2c47e7380da7d1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-researchers .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-subtitle',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-researchers'] = new List('listing-researchers', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-mascots .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-image','listing-title','listing-subtitle',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      
+      searchColumns: ["listing-title","listing-author","listing-image","listing-description"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-mascots'] = new List('listing-mascots', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./img/logo.png" alt="" class="navbar-logo light-content">
+    <img src="./img/logo.png" alt="" class="navbar-logo dark-content">
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./people.html" aria-current="page"> 
+<span class="menu-text">People</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <span class="nav-link">
+<span class="menu-text">political animosity · belief systems · attitude change</span>
+    </span>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Lab</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="researchers" class="level2 lab-section">
+<h2 class="lab-section anchored" data-anchor-id="researchers">Researchers</h2>
+<div id="listing-researchers" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-3">
+<div class="g-col-1" data-index="0" data-listing-file-modified-sort="1788264708607" data-listing-reading-time-sort="1" data-listing-word-count-sort="84">
+<a href="./people/researchers/brandtmark.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./img/brandtmark.jpg" class="thumbnail-image card-img" style="height: 180px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Mark J. Brandt
+</h5>
+<div class="card-subtitle listing-subtitle">
+Principal Investigator
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="1" data-listing-file-modified-sort="1786105811057" data-listing-reading-time-sort="1" data-listing-word-count-sort="152">
+<a href="./people/researchers/gruenwaldadva.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./img/gruenwaldadva.png" class="thumbnail-image card-img" style="height: 180px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Adva Gruenwald
+</h5>
+<div class="card-subtitle listing-subtitle">
+PhD Student
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="2" data-listing-file-modified-sort="1786036923925" data-listing-reading-time-sort="1" data-listing-word-count-sort="125">
+<a href="./people/researchers/khaerullahfadhli.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./img/khaerullahfadhli.jpg" class="thumbnail-image card-img" style="height: 180px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Khaerullah Fadhli Arasy Hasan
+</h5>
+<div class="card-subtitle listing-subtitle">
+PhD Student
+</div>
+</div>
+</div></a>
+</div>
+<div class="g-col-1" data-index="3" data-listing-file-modified-sort="1786036352053" data-listing-reading-time-sort="1" data-listing-word-count-sort="135">
+<a href="./people/researchers/mulwakenya.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./img/mulwakenya.jpg" class="thumbnail-image card-img" style="height: 180px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Kenya Mulwa
+</h5>
+<div class="card-subtitle listing-subtitle">
+PhD Student
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="mascots" class="level2 lab-section">
+<h2 class="lab-section anchored" data-anchor-id="mascots">Mascots</h2>
+<div id="listing-mascots" class="quarto-listing quarto-listing-container-grid">
+<div class="list grid quarto-listing-cols-3">
+<div class="g-col-1" data-index="0" data-listing-file-modified-sort="1781182762000" data-listing-reading-time-sort="1" data-listing-word-count-sort="30">
+<a href="./people/mascots/loempia.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./img/loempia.jpg" class="thumbnail-image card-img" style="height: 180px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Loempia
+</h5>
+<div class="card-subtitle listing-subtitle">
+Mascot
+</div>
+</div>
+</div></a>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</section>
+<section id="alumni" class="level2 lab-section">
+<h2 class="lab-section anchored" data-anchor-id="alumni">Alumni</h2>
+<p>Click a name to see their lab publications.</p>
+<div id="alumniAccordion" class="accordion alumni-accordion">
+<div class="accordion-item">
+<div class="accordion-header alum-row">
+<a class="alum-scholar" href="https://scholar.google.com/citations?user=5nhuJ6QAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a><button class="accordion-button collapsed alum-name" type="button" data-bs-toggle="collapse" data-bs-target="#alum1" aria-expanded="false" aria-controls="alum1"><span class="alum-name-text">Abigail Cassario</span><span class="alum-role">Former PhD Student, 2022-2026</span></button>
+</div>
+<div id="alum1" class="accordion-collapse collapse" data-bs-parent="#alumniAccordion">
+<div class="accordion-body">
+<ul class="pub-list">
+<li>
+Triki, A., Cassario, A. L., &amp; Brandt, M. J. (2026). American liberals and conservatives have different cognitive styles, but (mostly) respond the same to party cues. <i>Journal of Experimental Social Psychology, 127</i>, 104994. <a href="https://doi.org/10.1016/j.jesp.2026.104994" target="_blank" rel="noopener">doi</a> | <a href="./files/papers/2026.Trikietal.PartyCues.JESP.pdf" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/ad324/overview" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/ad324/overview" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Cassario, A. L. &amp; Brandt, M. J. (2025). Testing theories of threat, conservatism, and individual difference: Little evidence of personality based individual differences in ideological responses to threat. <i>Social Psychological and Personality Science, 16</i>, 657-668. <a href="https://doi.org/10.1177/19485506241284688" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/42tvs" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/7x2ge/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/7x2ge/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Cassario, A. L., Vallabha, S., Thompson, J. L., Carrillo, A., Solanki, P., Gnall, S., Rice, S., Wetherell, G. A., &amp; Brandt, M. J. (2025). Registered report: Cognitive ability, but not cognitive reflection predicts expressing greater political animosity and favouritism. <i>British Journal of Social Psychology, 64</i>, e12814. <a href="https://doi.org/10.1111/bjso.12814" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/9k4yw" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/t68z4/?view_only=d49d4f006864411a9592b8e76400eed7" target="_blank" rel="noopener">code</a>
+</li>
+<li>
+Thompson, J. L., Cassario, A., Vallabha, S., Rice, S., Gnall, S., Carrillo, A., Solanki, P., Brandt, M. J, &amp; Wetherell, G. A. (2025) Stress testing predictive models of ideological prejudice. <i>PLoS ONE, 20</i>, e0334152 <a href="https://doi.org/10.1371/journal.pone.0334152" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/kztga/files/hc78a" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Wetherell, G., Thompson, J. L., Cassario, A., Brandt, M. J., Gnall, S., Rice, S., Solanki, P., Vallabha, S., &amp; Carillo, A. (2025). Do mismatches between individual and target group personality predict prejudice? <i>Collabra: Psychology, 11</i>, 136887. <a href="https://doi.org/10.1525/collabra.136887" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/jncps" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/zy7u6/?view_only=e6f82290ab014f7582a42d8dfc14051c" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/zy7u6/?view_only=e6f82290ab014f7582a42d8dfc14051c" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Brandt, M. J., Vallabha, S., &amp; Cassario, A. L. (2024). Is political identification a key for political animosity? In J. P. Forgas (Ed.), <i>The Tribal Mind and the Psychology of Collectivism</i>. Routledge. <a href="https://www.taylorfrancis.com/chapters/edit/10.4324/9781003395836-21/political-identification-key-political-animosity-mark-brandt-shree-vallabha-abigail-cassario" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/7v8wg" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Brandt, M. J. &amp; Cassario, A. (2023). Distinguishing between worldview conflict and shared alliances: Commentary on Pinsof, Sears, and Haselton. <i>Psychological Inquiry, 34,</i> 168-174. <a href="https://doi.org/10.1080/1047840X.2023.2274421" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/5p7rm" target="_blank" rel="noopener">pdf</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header alum-row">
+<a class="alum-scholar" href="https://scholar.google.com/citations?user=ucLMIqgAAAAJ" target="_blank" rel="noopener" title="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a><button class="accordion-button collapsed alum-name" type="button" data-bs-toggle="collapse" data-bs-target="#alum2" aria-expanded="false" aria-controls="alum2"><span class="alum-name-text">Mehmet Necip Tunç</span><span class="alum-role">Former PhD Student, 2017-2025</span></button>
+</div>
+<div id="alum2" class="accordion-collapse collapse" data-bs-parent="#alumniAccordion">
+<div class="accordion-body">
+<ul class="pub-list">
+<li>
+Tunç, M. N., Brandt, M. J., &amp; Zeelenberg, M. (2026). Are regret and disappointment differentially associated with norm compliant and norm deviant failures? <i>Cognition and Emotion, 40</i>, 567-583. <a href="https://doi.org/10.1080/02699931.2025.2524870" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/vnuxe" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/7hd5t/?view_only" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/7hd5t/?view_only" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Tunç, M . N., Brandt, M. J., &amp; Zeelenberg, M. (2023). Not every dissatisfaction is the same: The impact of electoral regret, disappointment, and anger on subsequent electoral behavior. <i>Emotion, 23</i>, 554–568. <a href="https://doi.org/10.1037/emo0001064" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/6gu4h/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/pmexb/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/pmexb/" target="_blank" rel="noopener">data</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header alum-row">
+<a class="alum-scholar" href="https://scholar.google.com/citations?user=LkWCPEcAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a><button class="accordion-button collapsed alum-name" type="button" data-bs-toggle="collapse" data-bs-target="#alum3" aria-expanded="false" aria-controls="alum3"><span class="alum-name-text">Shree Vallabha</span><span class="alum-role">Former PhD Student, 2020-2025</span></button>
+</div>
+<div id="alum3" class="accordion-collapse collapse" data-bs-parent="#alumniAccordion">
+<div class="accordion-body">
+<ul class="pub-list">
+<li>
+Brandt, M. J. &amp; Vallabha, S. (2025). Intraindividual changes in political identity strength (but not direction) are associated with political animosity in the United States and the Netherlands. <i>Personality and Social Psychology Bulletin, 51</i>, 828-844. <a href="https://doi.org/10.1177/01461672231203471" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/xr3pw" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/sefg9/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/sefg9/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Brandt, M. J., Vallabha, S., &amp; Turner-Zwinkels, F. (2025). The onset of the COVID-19 pandemic made people feel threatened, but had a limited impact on political attitudes in the United States. <i>Personality and Social Psychology Bulletin, 51</i>, 284-300. <a href="https://doi.org/10.1177/01461672231190233" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/ahtk6" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/279gd/" target="_blank" rel="noopener">code</a>
+</li>
+<li>
+Cassario, A. L., Vallabha, S., Thompson, J. L., Carrillo, A., Solanki, P., Gnall, S., Rice, S., Wetherell, G. A., &amp; Brandt, M. J. (2025). Registered report: Cognitive ability, but not cognitive reflection predicts expressing greater political animosity and favouritism. <i>British Journal of Social Psychology, 64</i>, e12814. <a href="https://doi.org/10.1111/bjso.12814" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/9k4yw" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/t68z4/?view_only=d49d4f006864411a9592b8e76400eed7" target="_blank" rel="noopener">code</a>
+</li>
+<li>
+Thompson, J. L., Cassario, A., Vallabha, S., Rice, S., Gnall, S., Carrillo, A., Solanki, P., Brandt, M. J, &amp; Wetherell, G. A. (2025) Stress testing predictive models of ideological prejudice. <i>PLoS ONE, 20</i>, e0334152 <a href="https://doi.org/10.1371/journal.pone.0334152" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/kztga/files/hc78a" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Wetherell, G., Thompson, J. L., Cassario, A., Brandt, M. J., Gnall, S., Rice, S., Solanki, P., Vallabha, S., &amp; Carillo, A. (2025). Do mismatches between individual and target group personality predict prejudice? <i>Collabra: Psychology, 11</i>, 136887. <a href="https://doi.org/10.1525/collabra.136887" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/jncps" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/zy7u6/?view_only=e6f82290ab014f7582a42d8dfc14051c" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/zy7u6/?view_only=e6f82290ab014f7582a42d8dfc14051c" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Brandt, M. J., Vallabha, S., &amp; Cassario, A. L. (2024). Is political identification a key for political animosity? In J. P. Forgas (Ed.), <i>The Tribal Mind and the Psychology of Collectivism</i>. Routledge. <a href="https://www.taylorfrancis.com/chapters/edit/10.4324/9781003395836-21/political-identification-key-political-animosity-mark-brandt-shree-vallabha-abigail-cassario" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/7v8wg" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Vallabha, S., Doriscar, J. E., &amp; Brandt, M. J. (2024). When the specter of the past haunts current groups: Psychological antecedents of historical blame. <i>Journal of Personality and Social Psychology, 127</i>, 638–663. <a href="https://doi.org/10.1037/pspi0000452" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/j3vp9" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Brandt, M. J. &amp; Vallabha, S. (2023). Inter-attitude centrality does not appear to reduce persuasion for political attitudes. <i>European Journal of Social Psychology</i>, 53, 1342-1358. <a href="https://doi.org/10.1002/ejsp.2980" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/cqkvt" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/64zad/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/64zad/" target="_blank" rel="noopener">data</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header alum-row">
+<a class="alum-scholar" href="https://scholar.google.com/citations?user=gEfRVBQAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a><button class="accordion-button collapsed alum-name" type="button" data-bs-toggle="collapse" data-bs-target="#alum4" aria-expanded="false" aria-controls="alum4"><span class="alum-name-text">Felicity Turner-Zwinkels</span><span class="alum-role">Former Postdoc, 2018-2022</span></button>
+</div>
+<div id="alum4" class="accordion-collapse collapse" data-bs-parent="#alumniAccordion">
+<div class="accordion-body">
+<ul class="pub-list">
+<li>
+Van Noord, J., Turner-Zwinkels, F., Kesberg, R., Brandt, M. J., Easterbrook, M. J., Kuppens, T., &amp; Spruyt, B. (2025). The nature and structure of European belief systems: Exploring the varieties of belief systems across 23 European countries. <i>European Sociological Review, 41</i>, 143-161. <a href="https://doi.org/10.1093/esr/jcae011" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/9r84f" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Brandt, M. J., Vallabha, S., &amp; Turner-Zwinkels, F. (2025). The onset of the COVID-19 pandemic made people feel threatened, but had a limited impact on political attitudes in the United States. <i>Personality and Social Psychology Bulletin, 51</i>, 284-300. <a href="https://doi.org/10.1177/01461672231190233" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/ahtk6" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/279gd/" target="_blank" rel="noopener">code</a>
+</li>
+<li>
+Johnson, B. B., Brandt, M. J., Turner-Zwinkels, F., &amp; Swedlow, B. (2025). How alike are universal values, moral foundations, cultural theory, and cultural cognition theory? A comparison of theories, concepts, and measures. <i>Social Science Quarterly, 106</i>, e70107. <a href="http://dx.doi.org/10.1111/ssqu.70107" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/kztga/files/zq85e" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Turner-Zwinkels, F. M., van Noord, J., Kesberg, R., Garcia-Sánchez, E., Brandt, M. J., Kuppens, T., Easterbrook, M. J., Turner-Zwinkels, T., Gorska, P. Marchlewska, M., &amp; Smets, L. (2025). Affective polarization and political belief systems: The role of political identity, and the content and structure of political beliefs. <i>Personality and Social Psychology Bulletin, 51</i>, 222-238. <a href="https://doi.org/10.1177/01461672231183935" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/he2ay" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/stbpk/" target="_blank" rel="noopener">code</a>
+</li>
+<li>
+Kesberg, R., Brandt, M. J., Easterbrook, M., Spruyt, B., &amp; Turner-Zwinkels, F. (2024). Finding (dis-)advantaged system justifiers – A bottom-up approach to explore system justification theory. <i>European Journal of Social Psychology, 54</i>, 81-96. <a href="https://doi.org/10.1002/ejsp.2989" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/76cx5" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/gvcfx/?view_only=62031f9f7b6147af8c3c615d11340c1c" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/gvcfx/?view_only=62031f9f7b6147af8c3c615d11340c1c" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Turner-Zwinkels, F. M. &amp; Brandt, M. J. (2024). Ideology strength vs.&nbsp;party identity strength: Ideology strength is the key predictor of attitude stability. <i>Personality and Social Psychology Bulletin, 51</i>, 125-138. <a href="https://doi.org/10.1177/01461672231189015" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/et73p" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/gbvyk/?view_only=fc7b3022d9f0401cadac524c1dc44ad1" target="_blank" rel="noopener">code</a>
+</li>
+<li>
+Turner-Zwinkels, F. M. &amp; Brandt, M. J. (2022). Belief system networks can be used to predict where to expect dynamic constraint. <i>Journal of Experimental Social Psychology, 100</i>, 104279. <a href="https://doi.org/10.1016/j.jesp.2021.104279" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/s2hdc/" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Brandt, M. J., Turner-Zwinkels, F. M., Karapirinler, B., van Leeuwen, F., Bender, M., van Osch, Y., &amp; Adams, B. G. (2021). The association between threat and politics depends on the type of threat, the political domain, and the country. <i>Personality and Social Psychology Bulletin, 47</i>, 324-343. <a href="https://doi.org/10.1177%2F0146167220946187" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/5x2sa/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/8zafp/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/8zafp/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Brandt, M. J., Turner-Zwinkels, F. M., &amp; Kubin, E. (2021). Political psychology data from a 26-wave yearlong longitudinal study (2019-2020). <i>Journal of Open Psychology Data, 9</i>, 2. <a href="http://doi.org/10.5334/jopd.54" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/j8m94/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/3pwvb/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/3pwvb/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Turner-Zwinkels, F. M., Sibley, C. G., Johnson, B. B., &amp; Brandt, M. J. (2021). Conservatives moral foundations are more densely connected than liberals’ moral foundations. <i>Personality and Social Psychology Bulletin, 47</i>, 167-184. <a href="https://doi.org/10.1177%2F0146167220916070" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/m4kzy/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/fqvxy/" target="_blank" rel="noopener">code</a>
+</li>
+<li>
+Brandt, M. J. &amp; Turner-Zwinkels, F. M. (2020). No additional evidence that proximity to the July 4th holiday affects affective polarization. <i>Collabra: Psychology, 6</i>, 39. <a href="https://doi.org/10.1525/collabra.368" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/u4bas/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/26bua/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/26bua/" target="_blank" rel="noopener">data</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header alum-row">
+<a class="alum-scholar" href="https://scholar.google.com/citations?user=L-pC60kAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a><button class="accordion-button collapsed alum-name" type="button" data-bs-toggle="collapse" data-bs-target="#alum5" aria-expanded="false" aria-controls="alum5"><span class="alum-name-text">Rabia Kodapanakkal</span><span class="alum-role">Former PhD Student, 2017-2021</span></button>
+</div>
+<div id="alum5" class="accordion-collapse collapse" data-bs-parent="#alumniAccordion">
+<div class="accordion-body">
+<ul class="pub-list">
+<li>
+Kodapanakkala, R. I., Kogler, C., Brandt, M. J., &amp; van Beest, I. (2024). Differences in information acquisition and justice sensitivity predict adoption of apps affecting own and others’ privacy. <i>Acta Psychologica, 251</i>, 104589. <a href="https://doi.org/10.1016/j.actpsy.2024.104589" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/pqjtv" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/ktwgd/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/ktwgd/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Kodapanakkal, R. I., Brandt, M. J., Kogler, C., &amp; van Beest, I. (2022). Moral frames are persuasive and moralize attitudes; nonmoral frames are persuasive and de-moralize attitudes. <i>Psychological Science, 33</i>, 433-449. <a href="https://doi.org/10.1177/09567976211040803" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/gjup5/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/zt6ab/?view_only=14968af11e8641b19fa2832c4a02f477" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/zt6ab/?view_only=14968af11e8641b19fa2832c4a02f477" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Kodapanakkal, R. I., Brandt, M. J., Kogler, C., &amp; van Beest, I. (2022). Moral relevance varies due to inter-individual and intra-individual differences across big data technology domains. <i>European Journal of Social Psychology, 52</i>, 46-70. <a href="https://doi.org/10.1002/ejsp.2814" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/5kfeg/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/v3j85/?view_only=43f106b0a47a4af7a15d6b2aad44d06c" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/v3j85/?view_only=43f106b0a47a4af7a15d6b2aad44d06c" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Kodapanakkal, R.I., Brandt, M.J., Kogler, C., &amp; van Beest, I., (2020). Self-interest and data protection drive the adoption and moral acceptability of big data technologies: A conjoint analysis approach. <i>Computers in Human Behavior, 108</i>, 106303. <a href="https://doi.org/10.1016/j.chb.2020.106303" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/8rz9q/" target="_blank" rel="noopener">pdf</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header alum-row">
+<a class="alum-scholar" href="https://scholar.google.com/citations?user=F8tXGl0AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a><button class="accordion-button collapsed alum-name" type="button" data-bs-toggle="collapse" data-bs-target="#alum6" aria-expanded="false" aria-controls="alum6"><span class="alum-name-text">Nina Spälti</span><span class="alum-role">Former PhD Student, 2016-2020</span></button>
+</div>
+<div id="alum6" class="accordion-collapse collapse" data-bs-parent="#alumniAccordion">
+<div class="accordion-body">
+<ul class="pub-list">
+<li>
+Brandt, M. J. &amp; Spälti, A. K. (2018). Norms and explanations in social and political psychology. In J. T. Crawford &amp; L. Jussim (Eds.) <i>Frontiers of Social Psychology Series: Politics of Social Psychology</i> (pp 26-43). Psychology Press. <a href="https://doi.org/10.4324/9781315112619-3" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/sp6b3/" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Spälti, A. K., Brandt, M. J., &amp; Zeelenberg, M. (2017). Memory retrieval processes help explain the incumbency advantage. <i>Judgment and Decision Making, 12</i>, 173-182. <a href="http://journal.sjdm.org/16/16920a/jdm16920a.html" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/mwb2d/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/2r93z/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/2r93z/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Spälti, A., Brandt, M. J., &amp; Zeelenberg, M. (2019, November 10). Comparing the Effects of Decision Time and Direct Decision Processing Information on (Moral) Character Evaluations. <i>PsyArXiv</i>. <a href="https://doi.org/10.31234/osf.io/6vezd" target="_blank" rel="noopener">doi</a> | <a href="https://psyarxiv.com/6vezd/download" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/abexc/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/abexc/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Spälti, A., Brandt, M. J., &amp; Zeelenberg, M. (2019, July 12). The effects of decision time on perceptions of decisions and decision makers in (moral) trade-off scenarios. <i>PsyArXiv</i>. <a href="https://doi.org/10.31234/osf.io/37t2r" target="_blank" rel="noopener">doi</a> | <a href="https://psyarxiv.com/37t2r/download" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/wg395/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/wg395/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Spälti, A., Brandt, M. J., &amp; Zeelenberg, M. (2019, July 6). Endowment vs.&nbsp;previous preferences: Which cue drives consumer decision-making? <i>PsyArXiv</i>. <a href="https://doi.org/10.31234/osf.io/gqv72" target="_blank" rel="noopener">doi</a> | <a href="https://psyarxiv.com/gqv72/download" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/k5cq9/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/k5cq9/" target="_blank" rel="noopener">data</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-header alum-row">
+<a class="alum-scholar" href="https://scholar.google.com/citations?user=PCUapCAAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="bi bi-mortarboard-fill"></i></a><button class="accordion-button collapsed alum-name" type="button" data-bs-toggle="collapse" data-bs-target="#alum7" aria-expanded="false" aria-controls="alum7"><span class="alum-name-text">Fieke Wagemans</span><span class="alum-role">Former PhD Student, 2014-2018</span></button>
+</div>
+<div id="alum7" class="accordion-collapse collapse" data-bs-parent="#alumniAccordion">
+<div class="accordion-body">
+<ul class="pub-list">
+<li>
+Wagemans, F. A. M., Brandt, M. J., &amp; Zeelenberg, M. (2019). Weirdness of disgust sensitivity items predicts their relationship to purity moral judgments. <i>Personality and Individual Differences, 146</i>, 182-187. <a href="https://doi.org/10.1016/j.paid.2018.07.042" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/x7ymz/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/f8g73/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/f8g73/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Wagemans, F. M. A., Brandt, M. J., &amp; Zeelenberg, M. (2018). Disgust sensitivity is primarily associated with purity-based moral judgments. <i>Emotion, 18</i>, 277-289. <a href="https://doi.org/10.1037/emo0000359" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/cvm7q/" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/dspvr/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/dspvr/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Brandt, M. J. &amp; Wagemans, F. M. A. (2017). From the political here and now to generalizable knowledge. <i>Translational Issues in Psychological Science, 3</i>, 317-320. <a href="https://doi.org/10.1037/tps0000126" target="_blank" rel="noopener">doi</a> | <a href="https://osf.io/mbfz5/" target="_blank" rel="noopener">pdf</a>
+</li>
+<li>
+Wagemans, F. M. A., Brandt, M. J., &amp; Zeelenberg, M. (2018, July 2). Disgust sensitivity and moral judgments of purity: The role of transgression weirdness. <i>PsyArXiv</i>. <a href="https://doi.org/10.31234/osf.io/c5h42" target="_blank" rel="noopener">doi</a> | <a href="https://psyarxiv.com/c5h42/download" target="_blank" rel="noopener">pdf</a> | <a href="https://osf.io/v89t3/" target="_blank" rel="noopener">code</a> | <a href="https://osf.io/v89t3/" target="_blank" rel="noopener">data</a>
+</li>
+<li>
+Wagemans, F. M. A., Sleegers, W., Brandt, M. J., &amp; Zeelenberg, M. (2019, July 15). Attentional biases associated with individual differences in disgust sensitivity: An eye tracking study. <i>PsyArXiv</i>. <a href="https://doi.org/10.31234/osf.io/k53ec" target="_blank" rel="noopener">doi</a> | <a href="https://psyarxiv.com/k53ec/download" target="_blank" rel="noopener">pdf</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="masters-and-bachelors-research-assistants" class="level2 lab-section">
+<h2 class="lab-section anchored" data-anchor-id="masters-and-bachelors-research-assistants">Master’s and Bachelor’s Research Assistants</h2>
+<p class="inline-roster">
+<span class="inline-roster-item"><span class="roster-name">Aymin Triki</span> <span class="roster-meta">(<span class="roster-years">2023-2026</span> <a class="roster-badge roster-scholar" href="https://scholar.google.com/citations?user=jIFc_UAAAAAJ" target="_blank" rel="noopener" title="Profile"><i class="bi bi-mortarboard-fill"></i></a> <span class="roster-badge roster-paper" title="Co-author on lab publications"><i class="bi bi-file-earmark-text-fill"></i></span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Emma Dye</span> <span class="roster-meta">(<span class="roster-years">2025-2026</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Genevieve Orlewicz</span> <span class="roster-meta">(<span class="roster-years">2025-2026</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Madeline Hilditch</span> <span class="roster-meta">(<span class="roster-years">2025-2026</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Mina Arikan</span> <span class="roster-meta">(<span class="roster-years">2025-2026</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Nicole Thomas</span> <span class="roster-meta">(<span class="roster-years">2024-2026</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Peyton McLaughlin</span> <span class="roster-meta">(<span class="roster-years">2025-2026</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Jolie Kretzschmar</span> <span class="roster-meta">(<span class="roster-years">2022-2025</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Luke Richard</span> <span class="roster-meta">(<span class="roster-years">2024-2025</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Madison Reeves</span> <span class="roster-meta">(<span class="roster-years">2024-2025</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Hope Hesseltine</span> <span class="roster-meta">(<span class="roster-years">2023-2024</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Jayden Vann</span> <span class="roster-meta">(<span class="roster-years">2022-2024</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Minaleah Koffron</span> <span class="roster-meta">(<span class="roster-years">2024</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Shub Ranjan</span> <span class="roster-meta">(<span class="roster-years">2023-2024</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Adeline Elute</span> <span class="roster-meta">(<span class="roster-years">2022-2023</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Haley Hall</span> <span class="roster-meta">(<span class="roster-years">2023</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Hussain Basrai</span> <span class="roster-meta">(<span class="roster-years">2022-2023</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">John Horton</span> <span class="roster-meta">(<span class="roster-years">2022-2023</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Phillip Angelos</span> <span class="roster-meta">(<span class="roster-years">2022-2023</span> <a class="roster-badge roster-scholar" href="https://scholar.google.com/citations?user=Gq3OiS8AAAAJ" target="_blank" rel="noopener" title="Profile"><i class="bi bi-mortarboard-fill"></i></a>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Anthony Aron</span> <span class="roster-meta">(<span class="roster-years">2020-2022</span> <span class="roster-badge roster-paper" title="Co-author on lab publications"><i class="bi bi-file-earmark-text-fill"></i></span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Rayan Abdullah M Albehair</span> <span class="roster-meta">(<span class="roster-years">2022</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Sadie Mrakuzic</span> <span class="roster-meta">(<span class="roster-years">2021-2022</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Brady Wing</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Cristina Rodas</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span> <span class="roster-badge roster-paper" title="Co-author on lab publications"><i class="bi bi-file-earmark-text-fill"></i></span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Felicity Roman Pelvas</span> <span class="roster-meta">(<span class="roster-years">2021</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Himali Bhandari</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Jackie Duckett</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Megan Sarah Parker</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span> <span class="roster-badge roster-paper" title="Co-author on lab publications"><i class="bi bi-file-earmark-text-fill"></i></span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Megan Shaffer</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span> <span class="roster-badge roster-paper" title="Co-author on lab publications"><i class="bi bi-file-earmark-text-fill"></i></span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Natalie Spence</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Ryan McLean</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Zach Voyles</span> <span class="roster-meta">(<span class="roster-years">2020-2021</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Angelina Raco</span> <span class="roster-meta">(<span class="roster-years">2020</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Ben Chandler</span> <span class="roster-meta">(<span class="roster-years">2020</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Bengisu Sezer</span> <span class="roster-meta">(<span class="roster-years">2020</span> <a class="roster-badge roster-scholar" href="https://scholar.google.com/citations?user=J6cATh0AAAAJ" target="_blank" rel="noopener" title="Profile"><i class="bi bi-mortarboard-fill"></i></a>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Emily Kubin</span> <span class="roster-meta">(<span class="roster-years">2018-2020</span> <a class="roster-badge roster-scholar" href="https://scholar.google.com/citations?user=_DFHOjkAAAAJ" target="_blank" rel="noopener" title="Profile"><i class="bi bi-mortarboard-fill"></i></a> <span class="roster-badge roster-paper" title="Co-author on lab publications"><i class="bi bi-file-earmark-text-fill"></i></span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Kendall Droste</span> <span class="roster-meta">(<span class="roster-years">2020</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Lauren Veldboom</span> <span class="roster-meta">(<span class="roster-years">2020</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Morgan Sanford</span> <span class="roster-meta">(<span class="roster-years">2020</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Natalie Beaudoin</span> <span class="roster-meta">(<span class="roster-years">2020</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Jan Voelkel</span> <span class="roster-meta">(<span class="roster-years">2017-2019</span> <a class="roster-badge roster-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=hqIJURwAAAAJ" target="_blank" rel="noopener" title="Profile"><i class="bi bi-mortarboard-fill"></i></a> <span class="roster-badge roster-paper" title="Co-author on lab publications"><i class="bi bi-file-earmark-text-fill"></i></span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Jorick Post</span> <span class="roster-meta">(<span class="roster-years">2018-2019</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Linda Doyle</span> <span class="roster-meta">(<span class="roster-years">2017-2018</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Tim Otten</span> <span class="roster-meta">(<span class="roster-years">2017</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Mengyu Ye</span> <span class="roster-meta">(<span class="roster-years">2016</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Hilmar Brohmer</span> <span class="roster-meta">(<span class="roster-years">2014-2015</span> <a class="roster-badge roster-scholar" href="https://scholar.google.com/citations?user=ABM9PC8AAAAJ" target="_blank" rel="noopener" title="Profile"><i class="bi bi-mortarboard-fill"></i></a>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Linda Oosterwijk</span> <span class="roster-meta">(<span class="roster-years">2015</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Tunde van Hoek</span> <span class="roster-meta">(<span class="roster-years">2015</span>)</span></span>, <span class="inline-roster-item"><span class="roster-name">Joeri Wissink</span> <span class="roster-meta">(<span class="roster-years">2014</span>)</span></span>
+</p>
+<p class="roster-legend"><i class="bi bi-mortarboard-fill"></i> Profile &nbsp;·&nbsp; <i class="bi bi-file-earmark-text-fill"></i> Co-author on lab <a href="publications.html">publications</a></p>
+
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tbslaboratory\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
