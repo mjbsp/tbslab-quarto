@@ -22,6 +22,8 @@ website:
         text: Projects
       - href: publications.qmd
         text: Publications
+      - href: resources.qmd
+        text: Resources
     right:
       - text: "political animosity · belief systems · attitude change"
         href: ""
