@@ -124,7 +124,7 @@ if (any(!matched))
 pink <- "#ff6699"
 # Countries with studies -> pink; all other land -> a muted grey so the
 # world's shape is still visible against the dark (tile-free) background.
-world$fill <- ifelse(is.na(world$n), "#3a3a3a", pink)
+world$fill <- ifelse(is.na(world$n), "#595959", pink)
 
 leaflet(world,
         options = leafletOptions(minZoom = 1, worldCopyJump = TRUE,
