@@ -3,6 +3,13 @@ title: "Panel Studies with Attitude Measures"
 toc: false
 ---
 
+```{=html}
+<style>
+/* No basemap tiles, so give the leaflet canvas a dark ocean background */
+.leaflet-container { background: #0b0b0b !important; }
+</style>
+```
+
 ```{r}
 #| label: setup
 #| echo: false
@@ -27,6 +34,26 @@ country_fix <- c(
 studies <- studies |>
   mutate(country_map = ifelse(country %in% names(country_fix),
                               unname(country_fix[country]), country))
+
+# --- Parse the `years` column into a start/end span -------------------
+# Handles "1984-2025", "2001-present", "2007-2026", and discrete-wave lists
+# like "2016, 2019, 2022". Span = earliest year to latest year. "present"
+# (and future-looking end years) are capped at the current year.
+this_year <- as.integer(format(Sys.Date(), "%Y"))
+
+parse_span <- function(x) {
+  if (is.na(x) || !nzchar(x)) return(c(NA_integer_, NA_integer_))
+  x <- tolower(x)
+  has_present <- grepl("present|ongoing|current", x)
+  yrs <- as.integer(unlist(regmatches(x, gregexpr("(18|19|20)\\d{2}", x))))
+  if (has_present) yrs <- c(yrs, this_year)
+  if (length(yrs) == 0) return(c(NA_integer_, NA_integer_))
+  c(min(yrs), min(max(yrs), this_year))
+}
+
+spans <- t(vapply(studies$years, parse_span, integer(2)))
+studies$year_start <- spans[, 1]
+studies$year_end   <- spans[, 2]
 ```
 
 *This is a work in progress*
@@ -117,6 +144,104 @@ leaflet(world,
                    "border-color" = pink, "font-size" = "13px"))
   )
 ```
+```{r}
+#| label: timeline
+#| echo: false
+#| warning: false
+#| message: false
+#| results: asis
+library(htmltools)
+
+tl <- studies |>
+  filter(!is.na(year_start) & !is.na(year_end))
+
+yr_min <- min(tl$year_start)
+yr_max <- max(tl$year_end)
+years  <- yr_min:yr_max
+
+# For each year: which studies' spans cover it, and how many
+cover <- lapply(years, function(y) {
+  idx <- which(tl$year_start <= y & tl$year_end >= y)
+  tl$name[idx]
+})
+counts <- lengths(cover)
+max_n  <- max(counts)
+
+pink <- "#ff6699"
+# shade from near-background (0 studies) to full pink (max studies)
+shade <- function(n) {
+  if (n == 0) return("#1c1c1c")
+  frac <- 0.25 + 0.75 * (n / max_n)          # floor so 1 study is still visible
+  grDevices::adjustcolor(pink, alpha.f = frac)
+}
+
+max_list <- 12   # cap how many study names a tooltip shows before "+N more"
+cells <- vapply(seq_along(years), function(i) {
+  y <- years[i]; names_i <- cover[[i]]
+  if (length(names_i) == 0) {
+    tip <- sprintf("%d — no studies", y)
+  } else {
+    shown <- names_i
+    extra <- 0L
+    if (length(shown) > max_list) {
+      extra <- length(shown) - max_list
+      shown <- shown[seq_len(max_list)]
+    }
+    body <- paste(shown, collapse = " • ")
+    if (extra > 0) body <- paste0(body, " • +", extra, " more")
+    tip <- sprintf("%d — %d studies\n%s", y, length(names_i), body)
+  }
+  sprintf('<div class="tl-cell" style="background:%s" data-tip="%s"></div>',
+          shade(length(names_i)), htmltools::htmlEscape(tip))
+}, character(1))
+
+# decade tick labels under the strip
+ticks <- vapply(seq_along(years), function(i) {
+  y <- years[i]
+  if (y %% 10 == 0)
+    sprintf('<div class="tl-tick"><span>%d</span></div>', y)
+  else '<div class="tl-tick"></div>'
+}, character(1))
+
+cat(sprintf('
+<div class="tl-wrap">
+  <div class="tl-strip">%s</div>
+  <div class="tl-axis">%s</div>
+  <div class="tl-tip" id="tlTip"></div>
+</div>
+<style>
+.tl-wrap { margin: 0.5rem 0 1.5rem; position: relative; }
+.tl-strip { display: flex; gap: 1px; }
+.tl-cell { flex: 1 1 0; height: 34px; border-radius: 2px; cursor: pointer;
+           transition: outline .08s; }
+.tl-cell:hover { outline: 2px solid #fff; outline-offset: -1px; }
+.tl-axis { display: flex; gap: 1px; margin-top: 4px; }
+.tl-tick { flex: 1 1 0; position: relative; height: 1.1em; }
+.tl-tick span { position: absolute; left: 0; transform: translateX(-50%%);
+                font-size: .72rem; color: #888; white-space: nowrap; }
+.tl-tip { position: fixed; z-index: 1000; max-width: 360px; display: none;
+          background: #000; color: #fff; border: 1px solid %s;
+          border-radius: 4px; padding: .5rem .6rem; font-size: .82rem;
+          line-height: 1.35; pointer-events: none; white-space: pre-line; }
+</style>
+<script>
+(function() {
+  var tip = document.getElementById("tlTip");
+  document.querySelectorAll(".tl-cell").forEach(function(c) {
+    c.addEventListener("mousemove", function(e) {
+      tip.textContent = c.getAttribute("data-tip");
+      tip.style.display = "block";
+      var x = e.clientX + 14, y = e.clientY + 14;
+      var w = tip.offsetWidth, vw = window.innerWidth;
+      if (x + w > vw - 10) x = e.clientX - w - 14;
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    });
+    c.addEventListener("mouseleave", function() { tip.style.display = "none"; });
+  });
+})();
+</script>
+', paste(cells, collapse = ""), paste(ticks, collapse = ""), pink))
+```
 
 ```{r}
 #| label: table
@@ -128,7 +253,9 @@ library(htmltools)
 
 # Build the display table: linked name + every other column except the
 # internal helper. New columns added to the CSV appear here automatically.
-tbl <- studies |> select(-country_map)
+# Drop internal/derived helper columns so the table shows only real data
+# columns (plus any new columns you add to the CSV).
+tbl <- studies |> select(-any_of(c("country_map", "year_start", "year_end")))
 
 reactable(
   tbl,
